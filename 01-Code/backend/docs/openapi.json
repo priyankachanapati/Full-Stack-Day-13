@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ticket API",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "paths": {
     "/health": {
@@ -176,6 +176,39 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "summary": "Dashboard",
+        "operationId": "dashboard_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
                 }
               }
             }
@@ -887,6 +920,59 @@
         ],
         "title": "CommentCreate"
       },
+      "Dashboard": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "open": {
+            "type": "integer",
+            "title": "Open"
+          },
+          "in_progress": {
+            "type": "integer",
+            "title": "In Progress"
+          },
+          "resolved": {
+            "type": "integer",
+            "title": "Resolved"
+          },
+          "closed": {
+            "type": "integer",
+            "title": "Closed"
+          },
+          "overdue": {
+            "type": "integer",
+            "title": "Overdue"
+          },
+          "sla_hours": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "type": "object",
+            "title": "Sla Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "open",
+          "in_progress",
+          "resolved",
+          "closed",
+          "overdue",
+          "sla_hours"
+        ],
+        "title": "Dashboard"
+      },
       "Health": {
         "properties": {
           "status": {
@@ -961,6 +1047,15 @@
             "type": "string",
             "title": "Requester Name"
           },
+          "due_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Due At"
+          },
+          "is_overdue": {
+            "type": "boolean",
+            "title": "Is Overdue"
+          },
           "allowed_transitions": {
             "items": {
               "type": "string",
@@ -994,6 +1089,8 @@
           "priority",
           "requester_id",
           "requester_name",
+          "due_at",
+          "is_overdue",
           "allowed_transitions",
           "created_at",
           "updated_at"

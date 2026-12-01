@@ -6,13 +6,13 @@
 - [x] T001 [US1] SLA policy, `due_at` and `is_overdue` in `backend/src/ticket_api/sla.py`, with `backend/tests/test_sla.py` (FR-001, FR-002, FR-005)
 
 ## Phase 2: User Story 1 - due date and overdue
-- [ ] T002 [US1] API tests: fields, weekend, priority change, resolve and reopen, client cannot set (FR-003, FR-004, FR-005, FR-012)
-- [ ] T003 [US1] Add `due_at` and `is_overdue` to ticket responses, `now` dependency, contract files (FR-003, FR-004, FR-005, FR-012)
+- [x] T002 [US1] API tests: fields, weekend, priority change, resolve and reopen, client cannot set (FR-003, FR-004, FR-005, FR-012)
+- [x] T003 [US1] Add `due_at` and `is_overdue` to ticket responses, `now` dependency, contract files (FR-003, FR-004, FR-005, FR-012)
 - [ ] T004 [P] [US1] Due date and overdue label in list and detail, with tests (FR-009)
 
 ## Phase 3: User Story 2 - dashboard
-- [ ] T005 [US2] API tests: counts by role, empty, 401, matrix, no details (FR-006, FR-007, FR-008)
-- [ ] T006 [US2] `GET /dashboard` (FR-006, FR-007, FR-008)
+- [x] T005 [US2] API tests: counts by role, empty, 401, matrix, no details (FR-006, FR-007, FR-008)
+- [x] T006 [US2] `GET /dashboard` (FR-006, FR-007, FR-008)
 - [ ] T007 [US2] Dashboard cards with loading, error and retry, with tests (FR-010)
 - [ ] T008 [US2] Refresh every 60 seconds and after changes, with tests (FR-011)
 

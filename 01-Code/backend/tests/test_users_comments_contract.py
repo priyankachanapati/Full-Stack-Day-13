@@ -77,7 +77,7 @@ def test_migrations_upgrade_and_downgrade_on_an_empty_database(tmp_path):
 
 
 def test_unexpected_error_hides_details(client, monkeypatch):
-    monkeypatch.setattr("ticket_api.main.to_ticket", lambda _: 1 / 0)
+    monkeypatch.setattr("ticket_api.main.to_ticket", lambda *_: 1 / 0)
     body = {"title": "Laptop", "description": "Broken"}
     problem = assert_problem(client.post("/tickets", json=body), 500)
     assert "division" not in json.dumps(problem)

@@ -1,23 +1,31 @@
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import func, select
+from sqlalchemy import Select, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ticket_api import errors, models, schemas, security
+from ticket_api import errors, models, schemas, security, sla
 from ticket_api.database import get_session
 from ticket_api.security import CurrentUser
 from ticket_service.models import Status
 from ticket_service.service import ALLOWED_TRANSITIONS
 
 Db = Annotated[Session, Depends(get_session)]
+
+
+def get_now() -> datetime:
+    return models.utc_now()
+
+
+Now = Annotated[datetime, Depends(get_now)]
 
 
 @asynccontextmanager
@@ -29,7 +37,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 docs = os.getenv("ENABLE_DOCS") == "1"
 app = FastAPI(
     title="Ticket API",
-    version="2.0.0",
+    version="2.1.0",
     lifespan=lifespan,
     docs_url="/docs" if docs else None,
     redoc_url=None,
@@ -57,12 +65,14 @@ async def security_headers(request: Request, call_next) -> Response:
     return response
 
 
-def to_ticket(ticket: models.Ticket) -> schemas.Ticket:
+def to_ticket(ticket: models.Ticket, now: datetime) -> schemas.Ticket:
     allowed = ALLOWED_TRANSITIONS[Status(ticket.status)]
     return schemas.Ticket.model_validate(
         {
             **{c.name: getattr(ticket, c.name) for c in models.Ticket.__table__.columns},
             "requester_name": ticket.requester.name,
+            "due_at": sla.due_at(ticket.priority, ticket.created_at),
+            "is_overdue": sla.is_overdue(ticket.status, ticket.priority, ticket.created_at, now),
             "allowed_transitions": [s.value for s in Status if s in allowed],
         }
     )
@@ -79,6 +89,11 @@ def accessible_ticket(ticket_id: int, db: Db, user: CurrentUser) -> models.Ticke
 
 
 AccessibleTicket = Annotated[models.Ticket, Depends(accessible_ticket)]
+
+
+def visible_to(query: Select, user: models.User) -> Select:
+    """Limits a ticket query to what the user may see."""
+    return query if user.role == "agent" else query.where(models.Ticket.requester_id == user.id)
 
 
 @app.get("/health")
@@ -129,18 +144,24 @@ def list_users(db: Db) -> list[schemas.User]:
     return db.scalars(select(models.User).order_by(models.User.id)).all()
 
 
+@app.get("/dashboard", responses=errors.responses(401))
+def dashboard(db: Db, user: CurrentUser, now: Now) -> schemas.Dashboard:
+    columns = select(models.Ticket.status, models.Ticket.priority, models.Ticket.created_at)
+    rows = db.execute(visible_to(columns, user)).tuples()
+    return schemas.Dashboard(**sla.summarise(rows, now), sla_hours=sla.SLA_HOURS)
+
+
 @app.get("/tickets", responses=errors.responses(401, 422))
 def list_tickets(
     db: Db,
     user: CurrentUser,
+    now: Now,
     status: schemas.Status | None = None,
     priority: schemas.Priority | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> schemas.TicketPage:
-    query = select(models.Ticket)
-    if user.role != "agent":
-        query = query.where(models.Ticket.requester_id == user.id)
+    query = visible_to(select(models.Ticket), user)
     if status:
         query = query.where(models.Ticket.status == status)
     if priority:
@@ -148,49 +169,52 @@ def list_tickets(
     total = db.scalar(select(func.count()).select_from(query.subquery()))
     rows = db.scalars(query.order_by(models.Ticket.id.desc()).limit(limit).offset(offset))
     return schemas.TicketPage(
-        items=[to_ticket(t) for t in rows], total=total, limit=limit, offset=offset
+        items=[to_ticket(t, now) for t in rows], total=total, limit=limit, offset=offset
     )
 
 
 @app.post("/tickets", status_code=201, responses=errors.responses(401, 422))
 def create_ticket(
-    data: schemas.TicketCreate, db: Db, user: CurrentUser, response: Response
+    data: schemas.TicketCreate, db: Db, user: CurrentUser, now: Now, response: Response
 ) -> schemas.Ticket:
-    now = models.utc_now()
     ticket = models.Ticket(
         **data.model_dump(), requester_id=user.id, status="open", created_at=now, updated_at=now
     )
     db.add(ticket)
     db.commit()
     response.headers["Location"] = f"/tickets/{ticket.id}"
-    return to_ticket(ticket)
+    return to_ticket(ticket, now)
 
 
 TICKET_ERRORS = (401, 403, 404, 422)
 
 
 @app.get("/tickets/{ticket_id}", responses=errors.responses(*TICKET_ERRORS))
-def get_ticket(ticket: AccessibleTicket) -> schemas.Ticket:
-    return to_ticket(ticket)
+def get_ticket(ticket: AccessibleTicket, now: Now) -> schemas.Ticket:
+    return to_ticket(ticket, now)
 
 
 @app.patch("/tickets/{ticket_id}", responses=errors.responses(*TICKET_ERRORS))
-def update_ticket(ticket: AccessibleTicket, data: schemas.TicketUpdate, db: Db) -> schemas.Ticket:
+def update_ticket(
+    ticket: AccessibleTicket, data: schemas.TicketUpdate, db: Db, now: Now
+) -> schemas.Ticket:
     for name, value in data.model_dump(exclude_unset=True).items():
         setattr(ticket, name, value)
-    ticket.updated_at = models.utc_now()
+    ticket.updated_at = now
     db.commit()
-    return to_ticket(ticket)
+    return to_ticket(ticket, now)
 
 
 @app.patch("/tickets/{ticket_id}/status", responses=errors.responses(*TICKET_ERRORS, 409))
-def update_status(ticket: AccessibleTicket, data: schemas.StatusUpdate, db: Db) -> schemas.Ticket:
+def update_status(
+    ticket: AccessibleTicket, data: schemas.StatusUpdate, db: Db, now: Now
+) -> schemas.Ticket:
     if Status(data.status) not in ALLOWED_TRANSITIONS[Status(ticket.status)]:
         raise errors.Conflict(f"Status cannot change from {ticket.status} to {data.status}.")
     ticket.status = data.status
-    ticket.updated_at = models.utc_now()
+    ticket.updated_at = now
     db.commit()
-    return to_ticket(ticket)
+    return to_ticket(ticket, now)
 
 
 @app.get("/tickets/{ticket_id}/comments", responses=errors.responses(*TICKET_ERRORS))

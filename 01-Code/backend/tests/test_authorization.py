@@ -25,6 +25,7 @@ OTHER_ENDPOINTS = {
         {"owner": 201, "other": 201, "agent": 201},
     ),
     "own profile": ("GET", "/users/me", None, {"owner": 200, "other": 200, "agent": 200}),
+    "dashboard": ("GET", "/dashboard", None, {"owner": 200, "other": 200, "agent": 200}),
     "list users": ("GET", "/users", None, {"owner": 403, "other": 403, "agent": 200}),
 }
 PUBLIC = {("/health", "get"), ("/users", "post"), ("/token", "post")}

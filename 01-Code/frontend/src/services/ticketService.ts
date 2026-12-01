@@ -1,6 +1,7 @@
 import type {
   Comment,
   CommentCreateInput,
+  DashboardSummary,
   PaginationState,
   RegisterInput,
   StatusUpdateInput,
@@ -30,6 +31,10 @@ export function register(input: RegisterInput): Promise<User> {
 
 export function getMe(signal?: AbortSignal): Promise<User> {
   return request<User>('/users/me', { signal })
+}
+
+export function getDashboard(signal?: AbortSignal): Promise<DashboardSummary> {
+  return request<DashboardSummary>('/dashboard', { signal })
 }
 
 export function listTickets(

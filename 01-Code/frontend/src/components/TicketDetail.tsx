@@ -1,6 +1,7 @@
 import type { Ticket } from '../types/ticket'
 import { formatDate } from './formatDate'
 import { PriorityBadge } from './PriorityBadge'
+import { SlaInfo } from './SlaInfo'
 import { StatusBadge } from './StatusBadge'
 
 export interface TicketDetailProps {
@@ -17,6 +18,8 @@ export function TicketDetail({ ticket }: TicketDetailProps) {
         <dd><StatusBadge status={ticket.status} /></dd>
         <dt>Priority</dt>
         <dd><PriorityBadge priority={ticket.priority} /></dd>
+        <dt>SLA</dt>
+        <dd><SlaInfo dueAt={ticket.due_at} isOverdue={ticket.is_overdue} /></dd>
         <dt>Requester</dt>
         <dd>{ticket.requester_name}</dd>
         <dt>Created</dt>

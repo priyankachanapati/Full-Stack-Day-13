@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { listTickets } from '../services/ticketService'
 import type { TicketFilters } from '../types/ticket'
+import { REFRESH_MS, useInterval } from './useInterval'
 import { useRequest } from './useRequest'
 
 export const PAGE_SIZE = 10
@@ -14,7 +15,12 @@ export function useTickets() {
     (signal: AbortSignal) => listTickets({ status: wantedStatus, priority, limit: PAGE_SIZE, offset }, signal),
     [wantedStatus, priority, offset],
   )
-  const { status, data, error, reload } = useRequest(`${wantedStatus ?? ''}|${priority ?? ''}|${offset}`, load)
+  const { status, data, error, reload } = useRequest(
+    `${wantedStatus ?? ''}|${priority ?? ''}|${offset}`,
+    load,
+    'same-key',
+  )
+  useInterval(reload, REFRESH_MS)
 
   const changeFilters = useCallback((next: TicketFilters) => {
     setFilters(next)

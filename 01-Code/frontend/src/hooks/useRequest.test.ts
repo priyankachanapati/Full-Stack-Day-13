@@ -49,3 +49,15 @@ test('keeps previous data only when asked', async () => {
     await waitFor(() => expect(result.current.status).toBe('success'))
   }
 })
+
+test("'same-key' keeps data during a reload but not for another key", async () => {
+  const load = async () => 'data'
+  const { result, rerender } = renderHook(({ key }) => useRequest(key, load, 'same-key'), { initialProps: { key: 'a' } })
+  await waitFor(() => expect(result.current.status).toBe('success'))
+  act(() => result.current.reload())
+  expect(result.current.data).toBe('data')
+  await waitFor(() => expect(result.current.status).toBe('success'))
+  rerender({ key: 'b' })
+  expect(result.current.data).toBeUndefined()
+  await waitFor(() => expect(result.current.status).toBe('success'))
+})

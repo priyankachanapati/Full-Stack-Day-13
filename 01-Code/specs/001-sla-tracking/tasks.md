@@ -8,16 +8,16 @@
 ## Phase 2: User Story 1 - due date and overdue
 - [x] T002 [US1] API tests: fields, weekend, priority change, resolve and reopen, client cannot set (FR-003, FR-004, FR-005, FR-012)
 - [x] T003 [US1] Add `due_at` and `is_overdue` to ticket responses, `now` dependency, contract files (FR-003, FR-004, FR-005, FR-012)
-- [ ] T004 [P] [US1] Due date and overdue label in list and detail, with tests (FR-009)
+- [x] T004 [P] [US1] Due date and overdue label in list and detail, with tests (FR-009)
 
 ## Phase 3: User Story 2 - dashboard
 - [x] T005 [US2] API tests: counts by role, empty, 401, matrix, no details (FR-006, FR-007, FR-008)
 - [x] T006 [US2] `GET /dashboard` (FR-006, FR-007, FR-008)
-- [ ] T007 [US2] Dashboard cards with loading, error and retry, with tests (FR-010)
-- [ ] T008 [US2] Refresh every 60 seconds and after changes, with tests (FR-011)
+- [x] T007 [US2] Dashboard cards with loading, error and retry, with tests (FR-010)
+- [x] T008 [US2] Refresh every 60 seconds and after changes, with tests (FR-011)
 
 ## Phase 4: User Story 3 - targets
-- [ ] T009 [US3] Show SLA hours by priority (FR-006, FR-010)
+- [x] T009 [US3] Show SLA hours by priority (FR-006, FR-010)
 
 ## Phase 5: Verification
 - [ ] T010 Playwright test with prepared data (FR-003, FR-006, FR-009, FR-010; SC-003)

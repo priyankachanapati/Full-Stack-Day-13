@@ -11,3 +11,4 @@
 | 25-all-tests | all tests, lint, types, build, e2e (live, some lines filtered) |
 | 26-unit-and-api-tests | SLA unit and API tests (live, names shortened) |
 | scans/final | Bandit, Semgrep, pip-audit, npm audit |
+| 14-pull-request.png | open pull request, no review (remote status at capture time) |

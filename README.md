@@ -14,3 +14,5 @@ Run (two terminals, in `01-Code`):
     cd frontend && cp .env.example .env && npm ci && npm run dev
 
 Tests: `uv run pytest` (backend), `npm test` and `npm run e2e` (frontend; once `npx playwright install chromium`).
+
+Document: https://docs.google.com/document/d/1-r_rqrJL7TrVcz9e_NPnV3gZk_x3Xt6RJ3HP3KWoKtI/edit (private). Pull request: #1.

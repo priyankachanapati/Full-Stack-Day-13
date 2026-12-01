@@ -3,7 +3,7 @@
 **Input**: spec.md, plan.md. Format: `[ID] [P?] [Story] Description (requirements)`. Tests come first in each story.
 
 ## Phase 1: Foundational
-- [ ] T001 [US1] SLA policy, `due_at` and `is_overdue` in `backend/src/ticket_api/sla.py`, with `backend/tests/test_sla.py` (FR-001, FR-002, FR-005)
+- [x] T001 [US1] SLA policy, `due_at` and `is_overdue` in `backend/src/ticket_api/sla.py`, with `backend/tests/test_sla.py` (FR-001, FR-002, FR-005)
 
 ## Phase 2: User Story 1 - due date and overdue
 - [ ] T002 [US1] API tests: fields, weekend, priority change, resolve and reopen, client cannot set (FR-003, FR-004, FR-005, FR-012)

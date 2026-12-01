@@ -10,7 +10,7 @@
 | Rule | Decision |
 |---|---|
 | BR-1 Durations | high 24 h, medium 72 h, low 120 h |
-| BR-2 Counted time | all 24 hours of Monday to Friday; Saturday and Sunday don't count; no public holidays |
+| BR-2 Counted time | all 24 hours of Monday to Friday; Saturday and Sunday don't count; public holidays are not handled and count like any weekday (wording to be confirmed, Q5) |
 | BR-3 Time zone | UTC for calculation and storage; the browser shows local time |
 | BR-4 Start | ticket creation; a weekend ticket starts on Monday 00:00 UTC |
 | BR-5 Priority change | due date recalculated from the creation time |

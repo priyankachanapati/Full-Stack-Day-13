@@ -17,7 +17,7 @@ Date: 2026-12-01. Done by Claude Code, which also wrote the code, on the learner
 |---|---|
 | Hours, weekdays, UTC | 24, 72, 120; correct in 1,200 cases against an independent minute count |
 | Clock | continuous on weekdays, 24 hours a day, not business hours (BR-2) |
-| Public holidays | count as normal days (BR-2); now tested |
+| Public holidays | implemented as normal days; BR-2 said "no public holidays", which can be read both ways (R15, Q5) |
 | Priority change | recalculated from creation (BR-5) |
 | Resolved, reopened | never overdue while resolved; same due date after reopening (BR-6) |
 | Boundary | exactly on time is not overdue (BR-7) |
@@ -40,6 +40,7 @@ Date: 2026-12-01. Done by Claude Code, which also wrote the code, on the learner
 | R12 | – | Document said overdue "cannot become stale"; the browser can be 60 seconds old | Google Doc, architecture.md | Low | corrected | Yes | none |
 | R13 | – | Claude Code rule copies and Cursor rules were not tested in those tools | context-verification.md | Low | already disclosed | – | none |
 | R14 | 6 | Commits group several tasks (for example T002, T003, T005, T006), and the recorded failing run was an import error, not a failing assertion | git log, evidence 03 | Low | recorded here | – | none |
+| R15 | 1, 3 | "No public holidays" was ambiguous in BR-2, in the document and in the question put to the learner | spec.md BR-2 | Medium | wording made exact as implemented; meaning to be confirmed | Partly | Q5 |
 
 No critical finding. Dashboard counts match the list for employee, other employee and agent. Backend permissions hold. The original Day 12 API tests were run unchanged: 116 of 117 pass; the remaining one demands that every endpoint is in the matrix and passes with the added row.
 
@@ -50,7 +51,7 @@ No critical finding. Dashboard counts match the list for employee, other employe
 | Q2 | Should tickets resolved after the deadline still be visible as late? | Not now; note as a later feature | the dashboard cannot show missed targets |
 | Q3 | Should a background refresh sign the user out when the token has expired? | Accept for this project | an unsent form is lost after 30 minutes |
 | Q4 | Should the page name the time zone of due dates? | Yes, small text "local time" | weekends are counted in UTC, for example Monday 05:30 in India |
-| Q5 | Should public holidays be excluded later? | No, keep BR-2 | needs a holiday list and an owner |
+| Q5 | Did "no public holidays" mean that holidays get no special handling, or that they must not count? | No special handling, as implemented | excluding them needs a holiday list and an owner and changes due dates |
 
 ## Recommendation
-**Ready for peer review.** Not ready for submission before the peer review and the answer to Q1.
+**Ready for peer review.** Not ready for submission before the peer review and the answers to Q1 and Q5.

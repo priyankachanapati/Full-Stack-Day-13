@@ -38,7 +38,7 @@ def test_due_dates_match_an_independent_count():
         (datetime(2028, 2, 28, 12, tzinfo=UTC), datetime(2028, 2, 29, 12, tzinfo=UTC)),
         (datetime(2026, 12, 25, 12, tzinfo=UTC), datetime(2026, 12, 28, 12, tzinfo=UTC)),
     ],
-    ids=["year end", "leap day", "public holiday counts"],
+    ids=["year end", "leap day", "holiday has no special handling"],
 )
 def test_calendar_boundaries(created, due):
     assert sla.due_at("high", created) == due

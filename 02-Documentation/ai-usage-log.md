@@ -19,5 +19,6 @@ Main prompts: my Day 13 instructions; the Spec Kit phases constitution, specify,
 | Non-null assertions in a test broke the frontend rules | rewritten |
 
 Verification: tests first for T001, T002 and T005 (the first run failed because the module or function did not exist yet); 10 deliberate rule mistakes, all caught (`03-Evidence/06`); scans; end-to-end runs.
-Existing tests: all 117 API and 42 frontend tests still pass. One was adapted (a stub accepts the new second argument), one row was added to the authorization matrix, and the test data gained the new fields.
+Existing tests: all 117 API and 42 frontend tests still pass. One row was added to the authorization matrix, and the test data gained the new fields. A stub changed earlier without need was restored.
+Self-review: Claude Code reviewed its own work on my request (`specs/001-sla-tracking/ai-self-review.md`): 14 findings, 10 fixed. It is not a peer review.
 Peer review: PENDING.

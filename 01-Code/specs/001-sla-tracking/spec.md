@@ -57,17 +57,23 @@ The dashboard shows the SLA hours for each priority.
 
 ### Functional Requirements
 - **FR-001**: The system MUST calculate the due date from priority and creation time (BR-1 to BR-4).
-- **FR-002**: The calculation MUST be in one backend module with no database or web code.
-- **FR-003**: Each ticket response MUST contain `due_at` (UTC) and `is_overdue`.
-- **FR-004**: `due_at` MUST follow a priority change (BR-5).
-- **FR-005**: `is_overdue` MUST be calculated at request time (BR-6, BR-7) and never stored.
-- **FR-006**: `GET /dashboard` MUST return total, open, in_progress, resolved, closed, overdue and the SLA hours by priority.
+- **FR-002**: The rules MUST be defined once, so that list, detail and dashboard always agree.
+- **FR-003**: Each ticket returned to a user MUST include its due date (UTC) and overdue state.
+- **FR-004**: The due date MUST follow a priority change (BR-5).
+- **FR-005**: The overdue state MUST be correct at the time of each request without any change to the ticket (BR-6, BR-7).
+- **FR-006**: A dashboard MUST provide total, open, in_progress, resolved, closed, overdue and the SLA hours by priority.
 - **FR-007**: The dashboard MUST count only tickets the user may access and contain no ticket or user details.
-- **FR-008**: The dashboard MUST return 401 without a valid token; existing permissions MUST NOT change.
+- **FR-008**: The dashboard MUST be refused with 401 for a missing, invalid or expired token. A user with an unknown role MUST get no ticket data. Day 12 permissions MUST NOT become wider.
 - **FR-009**: The frontend MUST show the due date and an overdue label (text, not colour alone) in the list and the detail.
 - **FR-010**: The frontend MUST show dashboard cards and SLA targets with loading, error and retry states.
 - **FR-011**: The displayed state MUST refresh while the page stays open (every 60 seconds) and after a change.
-- **FR-012**: Clients MUST NOT be able to set `due_at` or `is_overdue` (422).
+- **FR-012**: Clients MUST NOT be able to set the due date, the overdue state or the SLA hours (422).
+
+### Non-functional Requirements
+- **NFR-001**: All SLA times are timezone-aware UTC; the browser shows its local time.
+- **NFR-002**: Overdue is shown as text, not by colour alone.
+- **NFR-003**: Errors use Problem Details and show no internal details.
+- **NFR-004**: Existing tests are not removed or weakened.
 
 ### Key Entities
 - **SLA policy**: priority and counted hours.
@@ -80,6 +86,13 @@ The dashboard shows the SLA hours for each priority.
 - **SC-003**: The end-to-end test shows dashboard, due date and overdue label with prepared data.
 - **SC-004**: Every requirement has at least one task and one test (traceability table in tasks.md).
 
+## Change log
+- 2026-12-01, after the AI self-review: FR-002 to FR-006 and FR-012 reworded without solution details; FR-008 made exact; NFR-001 to NFR-004 written down from the constitution. No business rule changed.
+
 ## Assumptions
 - No pausing while waiting for someone, no holidays, no notifications, no sorting or filtering by SLA.
 - The server clock is correct.
+- Between two refreshes the browser may show a state up to 60 seconds old.
+
+## Open questions for the learner
+See `ai-self-review.md`, Q1 to Q5. Nothing is implemented for them.

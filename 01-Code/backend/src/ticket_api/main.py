@@ -8,7 +8,7 @@ from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import Select, func, select
+from sqlalchemy import Select, false, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -92,8 +92,12 @@ AccessibleTicket = Annotated[models.Ticket, Depends(accessible_ticket)]
 
 
 def visible_to(query: Select, user: models.User) -> Select:
-    """Limits a ticket query to what the user may see."""
-    return query if user.role == "agent" else query.where(models.Ticket.requester_id == user.id)
+    """Limits a ticket query to what the user may see, with the same rule as can_access."""
+    if user.role == "agent":
+        return query
+    if user.role == "employee":
+        return query.where(models.Ticket.requester_id == user.id)
+    return query.where(false())
 
 
 @app.get("/health")

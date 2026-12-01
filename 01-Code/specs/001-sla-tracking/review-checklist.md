@@ -1,6 +1,8 @@
 # Peer-review checklist
 **Status: PENDING. No peer has reviewed these documents. Implementation started before the review by the learner's decision.**
 
+An AI self-review exists (`ai-self-review.md`). It was done by the tool that wrote the code and does not replace this review. Please also decide on its questions Q1 to Q5.
+
 - [ ] BR-1 to BR-7 are clear and make sense for support work
 - [ ] Every requirement can be tested and has no hidden solution
 - [ ] Weekend, time zone, priority and status cases are complete

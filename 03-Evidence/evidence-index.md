@@ -12,3 +12,5 @@
 | 26-unit-and-api-tests | SLA unit and API tests (live, names shortened) |
 | scans/final | Bandit, Semgrep, pip-audit, npm audit |
 | 14-pull-request.png | open pull request, no review (remote status at capture time) |
+| 27-tests-after-self-review | all tests after the AI self-review (live, some lines filtered); 25 and 26 are from before it |
+| 11, 12 .png | show the spec and tasks as first committed, before the corrections of the self-review |

@@ -7,10 +7,20 @@ async function signIn(page: Page, email: string) {
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
 }
 
+/** Independent of the application: counts Monday to Friday minutes in UTC. */
+function countWeekdayMinutes(start: string, minutes: number): number {
+  let current = Date.parse(start)
+  for (let left = minutes; left > 0; current += 60_000) {
+    const day = new Date(current).getUTCDay()
+    if (day !== 0 && day !== 6) left -= 1
+  }
+  return current
+}
+
 async function expectCounts(page: Page, counts: Record<string, number>) {
   const dashboard = page.getByRole('region', { name: 'SLA dashboard' })
   for (const [label, value] of Object.entries(counts)) {
-    await expect(dashboard.getByRole('listitem').filter({ hasText: new RegExp(`^${label}\\d`) })).toHaveText(`${label}${value}`)
+    await expect(dashboard.getByRole('listitem').filter({ hasText: new RegExp(`^${label} \\d`) })).toHaveText(`${label} ${value}`)
   }
 }
 
@@ -32,13 +42,16 @@ test('employee: dashboard, overdue label, new ticket with due date, resolving en
   await page.getByRole('textbox', { name: 'Title' }).fill('Mouse stopped working')
   await page.getByRole('textbox', { name: 'Description' }).fill('Since this morning.')
   await page.getByLabel('Priority', { exact: true }).selectOption('high')
-  await page.getByRole('button', { name: 'Create ticket' }).click()
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/tickets')),
+    page.getByRole('button', { name: 'Create ticket' }).click(),
+  ])
+  const created = await response.json()
+  const expectedDue = countWeekdayMinutes(created.created_at, 24 * 60)
+  expect(Math.abs(Date.parse(created.due_at) - expectedDue)).toBeLessThan(60_000)
   await expectCounts(page, { Total: 4, Open: 3, Overdue: 1 })
   await page.getByText('Ticket created:').getByRole('link').click()
-  const due = page.getByRole('region', { name: 'Details' }).locator('time').first()
-  const hours = (Date.parse((await due.getAttribute('datetime')) ?? '') - Date.now()) / 3_600_000
-  expect(hours).toBeGreaterThan(23.9) // 24 counted hours, up to 72 over a weekend
-  expect(hours).toBeLessThan(72.1)
+  await expect(page.getByRole('region', { name: 'Details' }).locator('time').first()).toHaveAttribute('datetime', created.due_at)
   await shot(page, '21-new-ticket-due-date')
 
   await page.getByRole('link', { name: 'Back to all tickets' }).click()
@@ -66,4 +79,17 @@ test('agent: the dashboard matches the tickets of all users', async ({ page }) =
   expect(tickets).toBeGreaterThanOrEqual(4) // all users, also when the other test added a ticket
   await expectCounts(page, { Total: tickets, 'In progress': 1, Overdue: overdue })
   await shot(page, '23-dashboard-agent')
+})
+
+test.describe('another time zone', () => {
+  test.use({ timezoneId: 'Asia/Kolkata', locale: 'en-GB' })
+
+  test('the due date is shown in the local time of the browser', async ({ page }) => {
+    await signIn(page, 'asha@example.com')
+    const due = page.getByRole('article').filter({ hasText: 'Request a headset' }).locator('time')
+    const utc = (await due.getAttribute('datetime')) ?? ''
+    expect(utc).toMatch(/Z$/)
+    const local = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
+    await expect(due).toHaveText(local.format(new Date(utc)))
+  })
 })

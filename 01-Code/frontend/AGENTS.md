@@ -1,6 +1,6 @@
 # AGENTS.md – ticket-frontend
 
-React 19 + Vite + TypeScript frontend for the Day 10 ticket API. The contract is `docs/ticket-api-openapi.json`; never call an endpoint that is not in it.
+React 19 + Vite + TypeScript frontend for the ticket API in `../backend`. Project rules: `../AGENTS.md`. SLA rules stay in the backend. The contract is `docs/ticket-api-openapi.json`; never call an endpoint that is not in it.
 
 ## Commands
 `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`. Run all four and show the results before calling a step done.

@@ -32,13 +32,13 @@ export function Dashboard({ summary, loading, error, onRetry }: DashboardProps) 
           <ul className="cards">
             {cards.map(({ name, label }) => (
               <li key={name}>
-                <span>{label}</span>
+                <span>{label}</span>{' '}
                 <span className={name === 'overdue' && summary.overdue > 0 ? 'count overdue' : 'count'}>{summary[name]}</span>
               </li>
             ))}
           </ul>
           <p className="meta">
-            SLA targets, weekdays only: {priorities.map((p) => `${p} ${summary.sla_hours[p]} h`).join(', ')}
+            SLA targets, weekdays only (UTC): {priorities.map((p) => `${p} ${summary.sla_hours[p]} h`).join(', ')}
           </p>
         </>
       )}

@@ -1,4 +1,4 @@
-# ticket-api (Day 10 lab, secured on Day 12)
+# Backend: ticket API with login, roles and SLA tracking (Days 10, 12 and 13)
 
     uv sync
     uv run alembic upgrade head        # creates ticket_api.db

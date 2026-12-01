@@ -3,7 +3,7 @@ Adds SLA due dates, an overdue flag and dashboard counts to the secured ticket a
 
 - Specification: `01-Code/specs/001-sla-tracking/` (spec, plan, tasks with traceability, review checklist); constitution: `01-Code/.specify/memory/constitution.md`
 - Architecture: `01-Code/docs/architecture.md`; agent context: `01-Code/AGENTS.md`
-- Documents: `02-Documentation`; evidence: `03-Evidence`. Peer review: pending.
+- Documents: `02-Documentation`; evidence: `03-Evidence`. Peer review: pending; an AI self-review is in `specs/001-sla-tracking/ai-self-review.md`.
 
 Run (two terminals, in `01-Code`):
 

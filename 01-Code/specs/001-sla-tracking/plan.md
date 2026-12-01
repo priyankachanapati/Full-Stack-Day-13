@@ -12,15 +12,15 @@ A pure module calculates due date and overdue state. The API adds both to ticket
 **Testing**: pytest, Vitest, Playwright
 **Project Type**: web application
 **Constraints**: existing tests, permissions and error format unchanged
-**Scale/Scope**: training application; the dashboard reads creation time, priority and status of the active tickets
+**Scale/Scope**: training application; the dashboard reads status, priority and creation time of all visible tickets for each request; with many tickets this needs stored dates or SQL counts
 
 ## Constitution Check
 | Principle | Result |
 |---|---|
 | I Specification first | spec, plan and tasks committed before code |
-| II Security | dashboard uses `CurrentUser` and the same ownership rule as the list |
+| II Security | dashboard uses `CurrentUser`; `visible_to` is shared with the list and matches `can_access` |
 | III Tests | `now` is a dependency, replaced in tests |
-| IV One place | `backend/src/ticket_api/sla.py` |
+| IV One place | `backend/src/ticket_api/sla.py`, without database or web code |
 | V Simple | no stored columns, no scheduler |
 | VI Honest AI use | `02-Documentation/ai-usage-log.md` |
 
@@ -44,8 +44,9 @@ No violations. Open: peer review of spec, plan and tasks.
 ```
 backend/src/ticket_api/sla.py            new: policy, due_at, is_overdue
 backend/src/ticket_api/{main,schemas}.py  ticket fields, /dashboard
-backend/tests/test_sla.py, test_dashboard.py
+backend/tests/test_sla.py, test_dashboard.py, test_sla_review.py
 frontend/src/types, services, hooks      dashboard types, request, refresh
+frontend/src/hooks/{useDashboard,useInterval}.ts, useRequest.ts (keeps data of the same query)
 frontend/src/components/{Dashboard,SlaInfo}.tsx
 frontend/e2e/                            Playwright test and data setup
 ```

@@ -147,7 +147,7 @@ def list_users(db: Db) -> list[schemas.User]:
 @app.get("/dashboard", responses=errors.responses(401))
 def dashboard(db: Db, user: CurrentUser, now: Now) -> schemas.Dashboard:
     columns = select(models.Ticket.status, models.Ticket.priority, models.Ticket.created_at)
-    rows = [row.tuple() for row in db.execute(visible_to(columns, user))]
+    rows = [tuple(row) for row in db.execute(visible_to(columns, user))]
     return schemas.Dashboard(**sla.summarise(rows, now), sla_hours=sla.SLA_HOURS)
 
 

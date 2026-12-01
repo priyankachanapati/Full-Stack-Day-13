@@ -20,7 +20,7 @@
 - [x] T009 [US3] Show SLA hours by priority (FR-006, FR-010)
 
 ## Phase 5: Verification
-- [ ] T010 Playwright test with prepared data (FR-003, FR-006, FR-009, FR-010; SC-003)
+- [x] T010 Playwright test with prepared data (FR-003, FR-006, FR-009, FR-010; SC-003)
 - [ ] T011 Full test runs, lint, types, build, scans (SC-001, SC-002)
 
 ## Traceability

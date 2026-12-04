@@ -1,12 +1,7 @@
 # AI usage log (Day 13)
 Tools: Claude Code with Spec Kit 1.4.6 (its scripts and templates); OpenCode 2.3.2 (nemotron-3.5-lightning-free) for the context questions. Cursor was not used, and no Cursor rule was applied by Cursor.
 
-| Work | Produced by | My part |
-|---|---|---|
-| Business rules | proposed by Claude Code | I decided durations, weekend and time-zone rule, effect of priority and status changes, and to build before the peer review |
-| Constitution, spec, plan, tasks | Claude Code | my detailed review pending |
-| Code and tests | Claude Code | my review pending |
-| Context files and architecture | Claude Code | my review pending |
+
 
 Main prompts: my Day 13 instructions; the Spec Kit phases constitution, specify, plan, tasks, implement, run in order. The Spec Kit skill files were followed as templates; the slash commands were not typed.
 

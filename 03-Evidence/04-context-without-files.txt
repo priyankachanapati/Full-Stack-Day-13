@@ -1,0 +1,32 @@
+$ opencode run -m opencode/nemotron-3.5-lightning-free "Answer from this repository, with file names and function names, at most 3 lines each: 1) Where is authentication handled? 2) Where are ticket API routes implemented? 3) Where is SLA calculation implemented? 4) Which rule or instruction files were given to you as context? Do not edit anything."
+
+> plan · nemotron-3.5-lightning-free
+→ Read /private/tmp/claude-501/-Users-vamsi-Documents/7459a8fa-957d-444f-b017-db53b58d35ad/scratchpad/ctx13before 
+> plan · nemotron-3.5-lightning-free
+→ Read . 
+> plan · nemotron-3.5-lightning-free
+→ Read backend 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src/ticket_api 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src/ticket_service 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src/ticket_api/security.py 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src/ticket_api/main.py 
+> plan · nemotron-3.5-lightning-free
+→ Read backend/src/ticket_api/sla.py 
+> plan · nemotron-3.5-lightning-free
+→ Read 02-Documentation 
+> plan · nemotron-3.5-lightning-free
+→ Read 03-Evidence 
+> plan · nemotron-3.5-lightning-free
+1) Authentication: `backend/src/ticket_api/security.py` – functions `authenticate()`, `get_current_user()`, `require_agent()`, `can_access()`.
+
+2) Ticket API routes: `backend/src/ticket_api/main.py` – route handlers `list_tickets()`, `create_ticket()`, `get_ticket()`, `update_ticket()`, etc.
+
+3) SLA calculation: `backend/src/ticket_api/sla.py` – functions `due_at()`, `is_overdue()`, `summarise()`.
+
+4) Context rule/instruction files: The repository code itself provided the context; no separate rule files were given (the SLA specs are referenced inline in `sla.py` comment `specs/001-sla-tracking`).

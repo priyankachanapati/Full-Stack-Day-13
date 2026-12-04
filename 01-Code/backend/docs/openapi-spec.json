@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ticket API",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Day 10 lab. Errors use RFC 9457 Problem Details."
   },
   "paths": {
@@ -675,6 +675,32 @@
           }
         }
       }
+    },
+    "/dashboard": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -753,7 +779,9 @@
           "allowed_transitions",
           "created_at",
           "updated_at",
-          "requester_name"
+          "requester_name",
+          "due_at",
+          "is_overdue"
         ],
         "properties": {
           "id": {
@@ -807,6 +835,13 @@
           },
           "requester_name": {
             "type": "string"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "is_overdue": {
+            "type": "boolean"
           }
         }
       },
@@ -1037,6 +1072,44 @@
           },
           "client_secret": {
             "type": "string"
+          }
+        }
+      },
+      "Dashboard": {
+        "type": "object",
+        "required": [
+          "total",
+          "open",
+          "in_progress",
+          "resolved",
+          "closed",
+          "overdue",
+          "sla_hours"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "open": {
+            "type": "integer"
+          },
+          "in_progress": {
+            "type": "integer"
+          },
+          "resolved": {
+            "type": "integer"
+          },
+          "closed": {
+            "type": "integer"
+          },
+          "overdue": {
+            "type": "integer"
+          },
+          "sla_hours": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
           }
         }
       }

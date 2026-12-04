@@ -1,0 +1,10 @@
+caught: "medium": 72 -> "medium": 73
+caught: SATURDAY = 5 -> SATURDAY = 6
+caught: current > due_at -> current >= due_at
+caught: status in ACTIVE_STATUSES and  -> 
+caught: return moment.astimezone(UTC) -> return moment.replace(tzinfo=UTC)
+caught: counts["overdue"] += is_overdue -> counts["overdue"] += not is_overdue
+caught: rows = [tuple(row) for row in db.execute(visible_to(columns, user))] -> rows = [tuple(row) for row in db.execute(columns)]
+caught: def dashboard(db: Db, user: CurrentUser -> def dashboard(db: Db, user: Annotated[models.User, Depends(lambda: models.User(id=1, role="agent"))]
+caught: "due_at": sla.due_at(ticket.priority, ticket.created_at) -> "due_at": sla.due_at(ticket.priority, now)
+caught: return query if user.role == "agent" else -> return

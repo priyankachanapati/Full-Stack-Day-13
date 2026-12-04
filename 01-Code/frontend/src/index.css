@@ -41,3 +41,9 @@ button[aria-disabled='true'] { background: #e6e9ed; border-color: var(--border);
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
 dt { font-weight: 600; } dd { margin: 0; }
 .narrow { max-width: 28rem; margin: 0 auto; }
+.overdue { color: var(--error); font-weight: 700; }
+.sla { margin: .35rem 0; }
+.cards { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.cards li { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .75rem; display: flex; flex-direction: column; }
+.cards .count { font-size: 1.6rem; font-weight: 700; }
+.dashboard { margin-bottom: 1.5rem; }

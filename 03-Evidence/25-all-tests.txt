@@ -1,0 +1,21 @@
+$ uv run pytest -q --color=no --cov=ticket_api
+src/ticket_api/main.py         139      1    99%
+src/ticket_api/sla.py           34      0   100%
+TOTAL                          465      8    98%
+161 passed, 1 warning in 11.76s
+$ uv run ruff check .
+All checks passed!
+
+$ npm run -s lint
+
+$ npm run -s typecheck
+
+$ npm run -s test
+ Test Files  8 passed (8)
+      Tests  50 passed (50)
+✓ built in 391ms
+
+$ npm run -s e2e
+  ✓  1 e2e/sla.spec.ts:20:1 › employee: dashboard, overdue label, new ticket with due date, resolving ends overdue (1.3s)
+  ✓  2 e2e/sla.spec.ts:59:1 › agent: the dashboard matches the tickets of all users (597ms)
+  2 passed (5.1s)

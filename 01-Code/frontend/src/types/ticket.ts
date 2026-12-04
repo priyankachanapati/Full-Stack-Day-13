@@ -9,9 +9,21 @@ export interface Ticket {
   priority: TicketPriority
   requester_id: number
   requester_name: string
+  due_at: string
+  is_overdue: boolean
   allowed_transitions: TicketStatus[]
   created_at: string
   updated_at: string
+}
+
+export interface DashboardSummary {
+  total: number
+  open: number
+  in_progress: number
+  resolved: number
+  closed: number
+  overdue: number
+  sla_hours: Record<TicketPriority, number>
 }
 
 export interface TicketPage {

@@ -1,0 +1,11 @@
+$ uv run pytest tests/test_sla.py   # T001 before the implementation
+=========================== short test summary info ============================
+ERROR tests/test_sla.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.06s
+
+$ uv run pytest tests/test_sla.py   # after
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 1 warning in 0.01s

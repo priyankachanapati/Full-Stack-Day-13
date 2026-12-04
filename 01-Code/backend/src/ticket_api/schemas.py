@@ -91,6 +91,8 @@ class Ticket(Output):
     priority: Priority
     requester_id: int
     requester_name: str
+    due_at: datetime
+    is_overdue: bool
     allowed_transitions: list[Status]
     created_at: datetime
     updated_at: datetime
@@ -101,6 +103,16 @@ class TicketPage(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+class Dashboard(BaseModel):
+    total: int
+    open: int
+    in_progress: int
+    resolved: int
+    closed: int
+    overdue: int
+    sla_hours: dict[Priority, int]
 
 
 class CommentCreate(Input):
